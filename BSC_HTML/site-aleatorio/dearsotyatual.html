@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEAR SOTY</title>
+    <style>
+        @font-face {
+            font-family: 'Old Sans Black';
+            src: local('Old Sans Black'), local('Impact');
+        }
+
+        :root {
+            --text-color: #f0f0f0;
+            --accent-color: #a8b8d0;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --main-font: 'Old Sans Black', sans-serif;
+            --body-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: var(--text-color);
+            font-family: var(--body-font);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-layer-1 {
+            background-image: url('https://i.pinimg.com/1200x/16/86/a2/1686a2420dd180b8fe4ed1f89e50e7b5.jpg');
+            opacity: 0.3;
+            z-index: -3;
+        }
+
+        .bg-layer-2 {
+            background-image: url('https://i.pinimg.com/736x/b7/0e/c8/b70ec82d4bd9daee88c30c326fb93268.jpg');
+            background-position: top;
+            opacity: 0.2;
+            mix-blend-mode: overlay;
+            z-index: -2;
+        }
+
+        .bg-layer-3 {
+            background-image: url('https://i.pinimg.com/originals/be/8d/41/be8d41333e616efab00959dde69ae8f0.gif');
+            opacity: 0.15;
+            mix-blend-mode: screen; 
+            z-index: -1;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--main-font);
+            letter-spacing: 2px;
+            font-weight: normal;
+            margin-top: 0;
+        }
+
+        header {
+            padding: 80px 0 50px 0;
+            text-align: center;
+        }
+
+        .main-title {
+            font-size: 6vw;
+            margin: 0;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+            letter-spacing: 5px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .section-container {
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .section-container:hover {
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .form-modern input, .form-modern select, .form-modern textarea {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: var(--body-font);
+            font-size: 1rem;
+            margin-bottom: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .form-modern input:focus, .form-modern select:focus, .form-modern textarea:focus {
+            outline: none;
+            background: rgba(0,0,0,0.5);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(168, 184, 208, 0.2);
+        }
+
+        .form-modern button {
+            background: var(--accent-color);
+            color: #111;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: var(--body-font);
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .form-modern button:hover {
+            transform: translateY(-2px);
+            background: #fff;
+            box-shadow: 0 6px 20px rgba(255,255,255,0.2);
+        }
+
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        .card-title {
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-family: var(--main-font);
+        }
+
+        .nested-comments {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            margin-left: 20px;
+        }
+
+        .reply-item {
+            background: rgba(0,0,0,0.2);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-small {
+            background: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-small:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        .admin-reply-box {
+            background: rgba(168, 184, 208, 0.1);
+            border-left: 3px solid var(--accent-color);
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Áreas restritas escondidas por padrão para o público */
+        .admin-only {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer bg-layer-1"></div>
+    <div class="bg-layer bg-layer-2"></div>
+    <div class="bg-layer bg-layer-3"></div>
+
+    <header>
+        <!-- Dê um clique duplo neste título para entrar como Administradora -->
+        <h1 class="main-title" ondblclick="fazerLoginAdmin()">DEAR SOTY</h1>
+    </header>
+
+    <!-- TRILHA SONORA -->
+    <section class="section-container">
+        <h2>Trilha Sonora</h2>
+        <p style="opacity: 0.8;">As músicas que nos acompanham.</p>
+        
+        <div style="margin-bottom: 25px;">
+            <h3 style="font-size: 1.1rem; color: var(--accent-color);">Hunter.fm - Rock Station</h3>
+            <audio controls preload="none" style="width: 100%; border-radius: 30px;">
+                <source src="https://live.hunter.fm/rock_high" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <iframe style="border-radius:15px;" 
+                src="https://open.spotify.com/embed/playlist/3DrgEk7Nj6Kr4Ubaf0AqOl?utm_source=generator&theme=0" 
+                width="100%" height="250" frameborder="0" allowfullscreen="" loading="lazy">
+        </iframe>
+    </section>
+
+    <!-- MEUS REGISTROS (APARECE APENAS PARA A ADMIN LOGADA) -->
+    <section class="section-container admin-only" id="section-meus-posts">
+        <h2>Meus Registros (Painel Admin)</h2>
+        <p style="opacity: 0.8;">Publique o que você está consumindo para que apareça aos visitantes.</p>
+        
+        <div style="margin-bottom: 30px;">
+            <form class="form-modern" id="form-meus-posts">
+                <input type="text" id="post-obra" placeholder="Nome da Obra..." required>
+                <textarea id="post-texto" placeholder="Compartilhe sua opinião..." style="min-height: 100px;" required></textarea>
+                <button type="submit">Publicar Registro</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- REGISTROS PUBLICADOS (VISÍVEL PARA TODOS OS VISITANTES) -->
+    <section class="section-container">
+        <h2>Registros de DEAR SOTY</h2>
+        <p style="opacity: 0.8;">O que está sendo consumido nas sombras. Sinta-se à vontade para responder.</p>
+        <div id="meus-posts-lista"></div>
+    </section>
+
+    <!-- ENVIAR RECOMENDAÇÃO (VISÍVEL PARA TODOS OS VISITANTES) -->
+    <section class="section-container">
+        <h2>Deixe sua Recomendação</h2>
+        <p style="opacity: 0.8;">Envie sua sugestão. Ela será direcionada para <strong style="color:var(--accent-color);">dearsoty@gmail.com</strong> e publicada no site após a aprovação.</p>
+        
+        <form class="form-modern" id="form-enviar-rec">
+            <input type="text" name="nome" id="rec-nome" placeholder="Seu nome" required>
+            <select name="categoria" id="rec-categoria" required>
+                <option value="" disabled selected>Escolha a categoria...</option>
+                <option value="Livro">Livro</option>
+                <option value="Música">Música</option>
+                <option value="Série">Série</option>
+                <option value="Filme">Filme</option>
+                <option value="Mangá">Mangá</option>
+                <option value="Anime">Anime</option>
+            </select>
+            <input type="text" name="obra" id="rec-obra" placeholder="Nome da Obra" required>
+            <textarea name="motivo" id="rec-motivo" placeholder="Por que você recomenda?" style="min-height: 80px;" required></textarea>
+            <button type="submit">Enviar Recomendação</button>
+        </form>
+    </section>
+
+    <!-- RECOMENDAÇÕES APROVADAS (VISÍVEL PARA TODOS) -->
+    <section class="section-container">
+        <h2>Recomendações Aprovadas</h2>
+        <p style="opacity: 0.8;">Sugestões compartilhadas e respondidas por DEAR SOTY.</p>
+        <div id="recs-aprovadas-lista"></div>
+    </section>
+
+    <!-- PAINEL DE APROVAÇÃO SECRETO (APARECE APENAS PARA A ADMIN LOGADA) -->
+    <section class="section-container admin-only" id="admin-panel">
+        <h2 style="color: var(--accent-color);">[ Painel de Aprovação de Recomendações ]</h2>
+        <p style="opacity: 0.8;">Mensagens enviadas para dearsoty@gmail.com aguardando sua liberação:</p>
+        <div id="recs-pendentes-lista"></div>
+    </section>
+
+    <!-- RODAPÉ LIMPO -->
+    <footer style="text-align: center; padding: 30px; opacity: 0.5;">
+        <p style="margin:0;">DEAR SOTY © Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Sistema de Segurança: Verifica se a admin já está logada neste navegador
+        function checarAdminLogado() {
+            if (localStorage.getItem('ds_admin_logado') === 'true') {
+                document.getElementById('section-meus-posts').style.display = 'block';
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        }
+
+        // Função acionada pelo clique duplo no título DEAR SOTY
+        function fazerLoginAdmin() {
+            if (localStorage.getItem('ds_admin_logado') === 'true') {
+                alert("Você já está conectada como Administradora!");
+                return;
+            }
+
+            const senhaCorreta = "1234"; // Defina sua senha aqui
+            const senhaDigitada = prompt("Digite a senha de administrador:");
+            
+            if (senhaDigitada === senhaCorreta) {
+                localStorage.setItem('ds_admin_logado', 'true');
+                document.getElementById('section-meus-posts').style.display = 'block';
+                document.getElementById('admin-panel').style.display = 'block';
+                renderPendentes();
+                alert("Bem-vinda de volta, DEAR SOTY. Painel desbloqueado!");
+            } else if (senhaDigitada !== null) {
+                alert("Senha incorreta.");
+            }
+        }
+
+        // 1. MEUS REGISTROS E COMENTÁRIOS PÚBLICOS
+        const formMeusPosts = document.getElementById('form-meus-posts');
+        const meusPostsLista = document.getElementById('meus-posts-lista');
+
+        function renderMeusPosts() {
+            meusPostsLista.innerHTML = '';
+            const posts = JSON.parse(localStorage.getItem('ds_posts')) || [];
+            
+            if (posts.length === 0) {
+                meusPostsLista.innerHTML = '<p style="opacity:0.5; font-style:italic;">Nenhum registro publicado ainda.</p>';
+                return;
+            }
+
+            posts.forEach((post, indexPost) => {
+                let commentsHTML = '';
+                if (post.comentarios) {
+                    post.comentarios.forEach(com => {
+                        commentsHTML += `<div class="reply-item"><strong>${com.nome}:</strong> ${com.texto}</div>`;
+                    });
+                }
+
+                const isAdmin = localStorage.getItem('ds_admin_logado') === 'true';
+                const botaoDeletar = isAdmin ? `<button onclick="deletarPost(${indexPost})" style="position:absolute; top:10px; right:10px; background:none; border:none; color:rgba(255,255,255,0.5); cursor:pointer;">X</button>` : '';
+
+                meusPostsLista.innerHTML += `
+                    <div class="card">
+                        ${botaoDeletar}
+                        <div class="card-title">${post.obra}</div>
+                        <p>${post.texto}</p>
+                        
+                        <div class="nested-comments">
+                            ${commentsHTML}
+                            <button class="btn-small" onclick="mostrarFormResposta(${indexPost})">Responder</button>
+                            
+                            <form class="form-modern" id="form-resp-${indexPost}" style="display:none; margin-top:15px;" onsubmit="salvarResposta(event, ${indexPost})">
+                                <input type="text" id="resp-nome-${indexPost}" placeholder="Seu nome" required style="padding:10px;">
+                                <textarea id="resp-texto-${indexPost}" placeholder="Sua resposta..." required style="min-height:50px; padding:10px;"></textarea>
+                                <button type="submit" style="padding:10px 15px;">Enviar</button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        formMeusPosts.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const obra = document.getElementById('post-obra').value;
+            const texto = document.getElementById('post-texto').value;
+            const posts = JSON.parse(localStorage.getItem('ds_posts')) || [];
+            posts.unshift({ obra, texto, comentarios: [] });
+            localStorage.setItem('ds_posts', JSON.stringify(posts));
+            formMeusPosts.reset();
+            renderMeusPosts();
+        });
+
+        window.deletarPost = function(index) {
+            const posts = JSON.parse(localStorage.getItem('ds_posts')) || [];
+            posts.splice(index, 1);
+            localStorage.setItem('ds_posts', JSON.stringify(posts));
+            renderMeusPosts();
+        }
+
+        window.mostrarFormResposta = function(index) {
+            const form = document.getElementById(`form-resp-${index}`);
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        window.salvarResposta = function(event, index) {
+            event.preventDefault();
+            const nome = document.getElementById(`resp-nome-${index}`).value;
+            const texto = document.getElementById(`resp-texto-${index}`).value;
+            const posts = JSON.parse(localStorage.getItem('ds_posts')) || [];
+            posts[index].comentarios.push({ nome, texto });
+            localStorage.setItem('ds_posts', JSON.stringify(posts));
+            renderMeusPosts();
+        }
+
+        // 2. SISTEMA DE RECOMENDAÇÕES E APROVAÇÃO
+        const formEnviarRec = document.getElementById('form-enviar-rec');
+        const pendentesLista = document.getElementById('recs-pendentes-lista');
+        const aprovadasLista = document.getElementById('recs-aprovadas-lista');
+
+        formEnviarRec.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('rec-nome').value;
+            const categoria = document.getElementById('rec-categoria').value;
+            const obra = document.getElementById('rec-obra').value;
+            const motivo = document.getElementById('rec-motivo').value;
+
+            const formspreeUrl = "https://formspree.io/f/xljrkokb"; 
+
+            try {
+                // Envia para o seu e-mail real via Formspree
+                await fetch(formspreeUrl, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, categoria, obra, motivo })
+                });
+
+                // Salva nas pendências locais para você aprovar no painel secreto
+                const pendentes = JSON.parse(localStorage.getItem('ds_recs_pendentes')) || [];
+                pendentes.push({ nome, categoria, obra, motivo });
+                localStorage.setItem('ds_recs_pendentes', JSON.stringify(pendentes));
+
+                alert(`Sua recomendação foi enviada com sucesso para dearsoty@gmail.com!\nEla aparecerá no site após a aprovação.`);
+                formEnviarRec.reset();
+                if (localStorage.getItem('ds_admin_logado') === 'true') {
+                    renderPendentes();
+                }
+            } catch (error) {
+                alert("Erro ao tentar enviar a recomendação.");
+            }
+        });
+
+        function renderPendentes() {
+            if (localStorage.getItem('ds_admin_logado') !== 'true') return;
+            
+            pendentesLista.innerHTML = '';
+            const pendentes = JSON.parse(localStorage.getItem('ds_recs_pendentes')) || [];
+            
+            if (pendentes.length === 0) {
+                pendentesLista.innerHTML = '<p style="opacity:0.6;">Nenhuma recomendação aguardando aprovação no momento.</p>';
+                return;
+            }
+
+            pendentes.forEach((rec, index) => {
+                pendentesLista.innerHTML += `
+                    <div class="card" style="border-color: var(--accent-color);">
+                        <div class="card-title">${rec.obra} <span style="font-size:0.8rem; color:#fff;">(${rec.categoria})</span></div>
+                        <p><strong>Remetente:</strong> ${rec.nome}</p>
+                        <p><strong>Mensagem:</strong> ${rec.motivo}</p>
+                        
+                        <form class="form-modern" onsubmit="aprovarRec(event, ${index})" style="margin-top:15px;">
+                            <input type="text" id="admin-resp-${index}" placeholder="Sua resposta pública..." required>
+                            <button type="submit" style="background:#4caf50; color:#fff;">Aprovar e Publicar</button>
+                            <button type="button" onclick="deletarPendente(${index})" style="background:#d32f2f; color:#fff; margin-left:10px;">Excluir</button>
+                        </form>
+                    </div>
+                `;
+            });
+        }
+
+        window.aprovarRec = function(event, index) {
+            event.preventDefault();
+            const adminResp = document.getElementById(`admin-resp-${index}`).value;
+            
+            const pendentes = JSON.parse(localStorage.getItem('ds_recs_pendentes')) || [];
+            const recAprovada = pendentes[index];
+            recAprovada.respostaAdmin = adminResp;
+
+            const aprovadas = JSON.parse(localStorage.getItem('ds_recs_aprovadas')) || [];
+            aprovadas.unshift(recAprovada);
+            localStorage.setItem('ds_recs_aprovadas', JSON.stringify(aprovadas));
+
+            pendentes.splice(index, 1);
+            localStorage.setItem('ds_recs_pendentes', JSON.stringify(pendentes));
+
+            renderPendentes();
+            renderAprovadas();
+        }
+
+        window.deletarPendente = function(index) {
+            const pendentes = JSON.parse(localStorage.getItem('ds_recs_pendentes')) || [];
+            pendentes.splice(index, 1);
+            localStorage.setItem('ds_recs_pendentes', JSON.stringify(pendentes));
+            renderPendentes();
+        }
+
+        function renderAprovadas() {
+            aprovadasLista.innerHTML = '';
+            const aprovadas = JSON.parse(localStorage.getItem('ds_recs_aprovadas')) || [];
+            
+            if (aprovadas.length === 0) {
+                aprovadasLista.innerHTML = '<p style="opacity:0.5;">Ainda não há recomendações publicadas.</p>';
+                return;
+            }
+
+            aprovadas.forEach((rec, index) => {
+                const isAdmin = localStorage.getItem('ds_admin_logado') === 'true';
+                const botaoDeletar = isAdmin ? `<button onclick="deletarAprovada(${index})" style="position:absolute; top:10px; right:10px; background:none; border:none; color:rgba(255,255,255,0.5); cursor:pointer;">X</button>` : '';
+
+                aprovadasLista.innerHTML += `
+                    <div class="card">
+                        ${botaoDeletar}
+                        <div style="font-size:0.8rem; opacity:0.7; text-transform:uppercase;">[ ${rec.categoria} ] enviado por ${rec.nome}</div>
+                        <div class="card-title">${rec.obra}</div>
+                        <p style="font-style:italic;">"${rec.motivo}"</p>
+                        
+                        <div class="admin-reply-box">
+                            <strong style="color:var(--accent-color);">Resposta de DEAR SOTY:</strong>
+                            <p style="margin:5px 0 0 0;">${rec.respostaAdmin}</p>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.deletarAprovada = function(index) {
+            const aprovadas = JSON.parse(localStorage.getItem('ds_recs_aprovadas')) || [];
+            aprovadas.splice(index, 1);
+            localStorage.setItem('ds_recs_aprovadas', JSON.stringify(aprovadas));
+            renderAprovadas();
+        }
+
+        // Inicialização
+        checarAdminLogado();
+        renderMeusPosts();
+        renderPendentes();
+        renderAprovadas();
+    </script>
+</body>
+</html>

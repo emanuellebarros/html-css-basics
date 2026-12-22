@@ -1,0 +1,35 @@
+body {
+    font: 11px arial;
+}
+
+#geral {
+    width: 700px;
+    margin: auto;
+    color: #333333;
+    border: 1px solid gray;
+}
+#cabecalho, #esquerda, #conteudo, #rodape {
+    padding: 10px;
+}
+#cabecalho {
+    background-color: #dddddd;
+    border-bottom: 1px solid gray;
+
+}
+#esquerda {
+    float: left;
+    width: 150px;
+    
+}
+#conteudo {
+    float: left;
+    width: 500px;
+    border-left: 1px solid gray;
+
+}
+#rodape {
+    clear: both;
+    color:#333333;
+    background-color: #dddddd;
+    border-top: 1px solid gray;
+}

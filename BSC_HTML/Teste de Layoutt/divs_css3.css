@@ -1,0 +1,33 @@
+#cabecalho, #esquerda, #conteudo
+#rodape {
+    padding: 10px;
+}
+#cabecalho{
+    background-color: #dddddd;
+    border-bottom: 1px solid gray;
+}
+
+#esquerda {
+    float: left; width: 130px;
+    background-color: #dddddd;
+}
+
+#conteudo {
+    float:left; width: 470px;
+    background-color: white;
+    border-left: 1px solid gray;
+    border-right: 1px solid gray;
+}
+
+#direita {
+    float: right; width: 150px;
+    background-color: #dddddd;
+
+}
+
+#rodape {
+
+    clear:both;
+    background-color: #dddddd;
+    border-top: 1px solid gray;
+}
